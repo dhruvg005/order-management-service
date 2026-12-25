@@ -1,6 +1,7 @@
 package com.dhruv.order_service.controller;
 
 import com.dhruv.order_service.dto.CreateOrderRequest;
+import com.dhruv.order_service.dto.OrderResponse;
 import com.dhruv.order_service.entity.Order;
 import com.dhruv.order_service.service.OrderService;
 import org.springframework.http.HttpStatus;
@@ -17,12 +18,24 @@ public class OrderController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Order createOrder(@RequestBody CreateOrderRequest request) {
-        return orderService.createOrder(request.customerEmail(), request.totalAmount());
+    public OrderResponse createOrder(@RequestBody CreateOrderRequest request) {
+        Order order =  orderService.createOrder(request.customerEmail(), request.totalAmount());
+        return new OrderResponse(
+                order.getId(),
+                order.getCustomerEmail(),
+                order.getTotalAmount(),
+                order.getCreatedAt()
+        );
     }
 
     @GetMapping("/{id}")
-    public Order getOrder(@PathVariable Long id) {
-        return orderService.getOrder(id);
+    public OrderResponse getOrder(@PathVariable Long id) {
+        Order order = orderService.getOrder(id);
+        return new OrderResponse(
+                order.getId(),
+                order.getCustomerEmail(),
+                order.getTotalAmount(),
+                order.getCreatedAt()
+        );
     }
 }
