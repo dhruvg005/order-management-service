@@ -25,6 +25,7 @@ public class OrderController {
                 order.getId(),
                 order.getCustomerEmail(),
                 order.getTotalAmount(),
+                order.getStatus(),
                 order.getCreatedAt()
         );
     }
@@ -36,6 +37,7 @@ public class OrderController {
                 order.getId(),
                 order.getCustomerEmail(),
                 order.getTotalAmount(),
+                order.getStatus(),
                 order.getCreatedAt()
         );
     }

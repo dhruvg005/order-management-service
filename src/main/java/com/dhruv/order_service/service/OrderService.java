@@ -1,6 +1,7 @@
 package com.dhruv.order_service.service;
 
 import com.dhruv.order_service.entity.Order;
+import com.dhruv.order_service.entity.OrderStatus;
 import com.dhruv.order_service.exception.OrderNotFoundException;
 import com.dhruv.order_service.repository.OrderRepository;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ public class OrderService {
         order.setCustomerEmail(customerEmail);
         order.setTotalAmount(totalAmount);
         order.setCreatedAt(LocalDateTime.now());
+        order.setStatus(OrderStatus.CREATED);
         return orderRepository.save(order);
     }
 

@@ -24,6 +24,9 @@ public class Order {
     @Column(nullable = false)
     private String customerEmail;
 
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
+
     private BigDecimal totalAmount;
 
     private LocalDateTime createdAt;
