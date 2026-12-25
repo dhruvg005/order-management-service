@@ -4,6 +4,7 @@ import com.dhruv.order_service.dto.CreateOrderRequest;
 import com.dhruv.order_service.dto.OrderResponse;
 import com.dhruv.order_service.entity.Order;
 import com.dhruv.order_service.service.OrderService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,7 +19,7 @@ public class OrderController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public OrderResponse createOrder(@RequestBody CreateOrderRequest request) {
+    public OrderResponse createOrder(@Valid @RequestBody CreateOrderRequest request) {
         Order order =  orderService.createOrder(request.customerEmail(), request.totalAmount());
         return new OrderResponse(
                 order.getId(),
