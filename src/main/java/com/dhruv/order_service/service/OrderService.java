@@ -1,6 +1,7 @@
 package com.dhruv.order_service.service;
 
 import com.dhruv.order_service.entity.Order;
+import com.dhruv.order_service.exception.OrderNotFoundException;
 import com.dhruv.order_service.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,6 @@ public class OrderService {
 
     public Order getOrder(Long id) {
         return orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Order not found: " + id));
+                .orElseThrow(() -> new OrderNotFoundException(id));
     }
 }
